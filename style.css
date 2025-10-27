@@ -1,3 +1,30 @@
 * {
+    font-family: "Inter", sans-serif;
     box-sizing: border-box;
+    margin: 0;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.header, .footer {
+    width: 100%;
+    text-align: center;
+    background: rgb(26, 0, 51);
+    box-shadow: 0 0 6px 0 rgba(0, 0, 0, 0.08), 0 2px 6px 0 rgba(0, 0, 0, 0.12);
+    font-size: 18px;
+    color: white;
+    padding: 16px;
+}
+
+.header {
+    margin-bottom: 1px;
+}
+
+.content-container {
+    flex: 1;
+    background: rgb(246, 246, 246);
 }
