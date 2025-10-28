@@ -1,15 +1,10 @@
 const calculatorButtons = document.querySelectorAll(".calculator-buttons");
-const equation = document.querySelector("#equation");
+const clearButton = document.getElementById("clear-button");
+const equation = document.getElementById("equation");
 
 let firstNumber = "";
 let secondNumber = "";
 let operator = "";
-
-calculatorButtons.forEach(button => {
-    button.addEventListener('click', (e) => {
-        displayNumber(e);
-    });
-});
 
 function add(firstNumber, secondNumber) {
     return firstNumber + secondNumber;
@@ -37,8 +32,6 @@ function operate(operator, firstNumber, secondNumber) {
     } else if(operator === "÷") {
         equation.textContent = divide(firstNumber, secondNumber);
     }
-
-    console.log(equation.textContent);
 }
 
 function sortEquation() {
@@ -52,8 +45,13 @@ function displayNumber(e) {
     if(e.target.id == "equal") {
         sortEquation();
         operate(operator, firstNumber, secondNumber);
+        operator = "";
     } else {
+        evaluateInput(e);
+    }
+}
 
+function evaluateInput(e) {
     if(!isNumber(e.target.textContent)) {
         if(operator != "") {
             sortEquation();
@@ -65,7 +63,21 @@ function displayNumber(e) {
     }
 
     equation.textContent += e.target.textContent;
-    }
 }
 
-function isNumber(n) { return /^-?[\d.]+(?:e-?\d+)?$/.test(n); } 
+function clearDisplay() {
+    firstNumber = "";
+    secondNumber = "";
+    operator = "";
+    equation.textContent = "";
+}
+
+function isNumber(n) { return /^-?[\d.]+(?:e-?\d+)?$/.test(n); }
+
+calculatorButtons.forEach(button => {
+    button.addEventListener('click', (e) => {
+        displayNumber(e);
+    });
+});
+
+clearButton.addEventListener('click', () => clearDisplay());
